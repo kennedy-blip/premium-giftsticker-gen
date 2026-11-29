@@ -11,9 +11,13 @@ DATA={
 "styles":[{"id":"kawaii","name":"Kawaii","emoji":"🌸"},{"id":"cartoon","name":"Cartoon","emoji":"🎨"},{"id":"pixel","name":"Pixel Art","emoji":"👾"},{"id":"watercolor","name":"Watercolor","emoji":"🖌️"},{"id":"3d","name":"3D Render","emoji":"🧊"},{"id":"flat","name":"Flat Design","emoji":"📐"},{"id":"doodle","name":"Doodle","emoji":"✏️"},{"id":"neon","name":"Neon Glow","emoji":"💡"}],
 "prompts":["Cute cat with sunglasses","Happy birthday celebration","Love heart with wings","Kawaii panda eating ramen","Galaxy unicorn","Retro gaming controller","Magical sparkle star","Chibi astronaut"]}
 def main():
- env=Environment(loader=FileSystemLoader(ROOT/"templates"),autoescape=select_autoescape(["html"]))
- (ROOT/"dist").mkdir(exist_ok=True)
- (ROOT/"dist"/"index.html").write_text(env.get_template("index.html").render(**DATA),encoding="utf-8")
- shutil.copytree(ROOT/"static",ROOT/"dist"/"static",dirs_exist_ok=True)
- print("Jinja2 static build complete: dist/")
-if __name__=="__main__": main()
+    env=Environment(loader=FileSystemLoader(ROOT/"templates"),autoescape=select_autoescape(["html"]))
+    dist=ROOT/"dist"
+    if dist.exists():
+        shutil.rmtree(dist)
+    dist.mkdir(parents=True)
+    (dist/"index.html").write_text(env.get_template("index.html").render(**DATA),encoding="utf-8")
+    shutil.copytree(ROOT/"static",dist/"static")
+    print("Jinja2 static build complete: dist/")
+if __name__=="__main__":
+    main()
